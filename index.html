@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio - Ingeniero de Sistemas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #D0EDFC; /* Fondo claro de la paleta */
+            color: #12274B; /* Texto principal en azul oscuro */
+            line-height: 1.6;
+        }
+
+        /* Encabezado con color oscuro */
+        header {
+            background-color: #12274B;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #D0EDFC;
+        }
+
+        nav a {
+            color: #D0EDFC;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #4C97D2;
+        }
+
+        /* Sección hero */
+        .hero {
+            background: linear-gradient(135deg, #1468B1, #2A7ABF);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #12274B;
+            color: white;
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #4C97D2;
+        }
+
+        /* Contenedor general */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Secciones */
+        section {
+            margin: 3rem 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #12274B;
+            border-bottom: 4px solid #4C97D2;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        /* Tarjetas de habilidades */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 5px solid #1468B1;
+        }
+
+        .skill-card h3 {
+            color: #1468B1;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Proyectos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-item {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-info h3 {
+            color: #2A7ABF;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: #12274B;
+        }
+
+        .project-tags {
+            margin-top: 1rem;
+        }
+
+        .project-tags span {
+            background: #D0EDFC;
+            color: #12274B;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            display: inline-block;
+        }
+
+        /* Contacto */
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0 1rem;
+            border: 1px solid #4C97D2;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            background-color: #1468B1;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: #2A7ABF;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #12274B;
+            color: #D0EDFC;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #4C97D2;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                margin-top: 1rem;
+            }
+            nav a {
+                margin: 0 0.75rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Ing. Sistemas</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Hola, soy <span style="color:#D0EDFC;">Carlos Martínez</span></h1>
+        <p>Ingeniero de Sistemas especializado en desarrollo de software, arquitectura en la nube y ciberseguridad. Transformo ideas en soluciones tecnológicas robustas.</p>
+        <a href="#proyectos" class="btn">Ver Proyectos</a>
+    </section>
+
+    <main class="container">
+        <!-- Habilidades -->
+        <section id="habilidades">
+            <h2>Habilidades Técnicas</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Desarrollo Backend</h3>
+                    <p>Java (Spring Boot), Python (Django, Flask), Node.js, C# .NET</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Frontend</h3>
+                    <p>React, Angular, Vue.js, HTML5, CSS3, JavaScript/TypeScript</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Bases de Datos</h3>
+                    <p>MySQL, PostgreSQL, MongoDB, Firebase, Oracle</p>
+                </div>
+                <div class="skill-card">
+                    <h3>DevOps & Cloud</h3>
+                    <p>AWS, Azure, Docker, Kubernetes, CI/CD, Terraform</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyectos -->
+        <section id="proyectos">
+            <h2>Proyectos Destacados</h2>
+            <div class="projects-grid">
+                <div class="project-item">
+                    <div style="height: 150px; background-color: #4C97D2;"></div>
+                    <div class="project-info">
+                        <h3>Sistema de Gestión de Inventarios</h3>
+                        <p>Aplicación web para control de stock en tiempo real con microservicios y React.</p>
+                        <div class="project-tags">
+                            <span>Spring Boot</span>
+                            <span>React</span>
+                            <span>MySQL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div style="height: 150px; background-color: #2A7ABF;"></div>
+                    <div class="project-info">
+                        <h3>Plataforma E-Learning</h3>
+                        <p>LMS con videoconferencias integradas, chat en vivo y evaluaciones automáticas.</p>
+                        <div class="project-tags">
+                            <span>Django</span>
+                            <span>Vue.js</span>
+                            <span>PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-item">
+                    <div style="height: 150px; background-color: #1468B1;"></div>
+                    <div class="project-info">
+                        <h3>Dashboard de Ciberseguridad</h3>
+                        <p>Visualización de amenazas en tiempo real usando ELK Stack y machine learning.</p>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>Elasticsearch</span>
+                            <span>Kibana</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="contact-form">
+                <form>
+                    <input type="text" placeholder="Nombre" required>
+                    <input type="email" placeholder="Correo electrónico" required>
+                    <textarea rows="5" placeholder="Mensaje" required></textarea>
+                    <button type="submit">Enviar mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Carlos Martínez - Ingeniero de Sistemas</p>
+        <p>
+            <a href="#">LinkedIn</a> | 
+            <a href="#">GitHub</a> | 
+            <a href="#">Twitter</a>
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: #4C97D2;">
+            Colores: #12274B, #1468B1, #2A7ABF, #4C97D2, #D0EDFC
+        </p>
+    </footer>
+</body>
+</html>
