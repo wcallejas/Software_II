@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proyecto React - Dashboard Financiero</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #d0edfc;
+        color: #12274b;
+        line-height: 1.6;
+      }
+
+      /* Encabezado */
+      header {
+        background-color: #12274b;
+        color: white;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      header .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #d0edfc;
+      }
+
+      nav a {
+        color: #d0edfc;
+        text-decoration: none;
+        margin-left: 1.5rem;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: #4c97d2;
+      }
+
+      /* Contenedor principal */
+      .container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 2rem;
+      }
+
+      /* Encabezado de proyecto */
+      .project-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .project-header h1 {
+        font-size: 2.5rem;
+        color: #12274b;
+      }
+
+      .project-header p {
+        font-size: 1.2rem;
+        color: #2a7abf;
+      }
+
+      /* Vista previa (imagen simulada) */
+      .preview {
+        background: linear-gradient(135deg, #1468b1, #4c97d2);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        color: white;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .preview img {
+        max-width: 100%;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        border: 3px solid white;
+      }
+
+      .preview-placeholder {
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        padding: 3rem;
+        font-size: 1.5rem;
+        border: 2px dashed white;
+      }
+
+      /* Grid de contenido */
+      .project-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      /* Descripción */
+      .description {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .description h2 {
+        color: #1468b1;
+        margin-bottom: 1rem;
+        border-bottom: 3px solid #4c97d2;
+        display: inline-block;
+      }
+
+      .description p {
+        margin-bottom: 1rem;
+        color: #12274b;
+      }
+
+      .features {
+        margin-top: 1.5rem;
+      }
+
+      .features h3 {
+        color: #2a7abf;
+        margin-bottom: 0.5rem;
+      }
+
+      .features ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .features li {
+        margin-bottom: 0.5rem;
+        padding-left: 1.5rem;
+        position: relative;
+      }
+
+      .features li::before {
+        content: "✔";
+        color: #4c97d2;
+        font-weight: bold;
+        position: absolute;
+        left: 0;
+      }
+
+      /* Sidebar (tecnologías y enlaces) */
+      .sidebar {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .tech-stack {
+        margin-bottom: 2rem;
+      }
+
+      .tech-stack h3 {
+        color: #1468b1;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #4c97d2;
+        display: inline-block;
+      }
+
+      .tech-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .tech-tags span {
+        background: #d0edfc;
+        color: #12274b;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .links {
+        margin-top: 2rem;
+      }
+
+      .links h3 {
+        color: #1468b1;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #4c97d2;
+        display: inline-block;
+      }
+
+      .btn {
+        display: block;
+        background-color: #1468b1;
+        color: white;
+        text-decoration: none;
+        padding: 0.8rem;
+        border-radius: 6px;
+        text-align: center;
+        margin-bottom: 1rem;
+        font-weight: bold;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background-color: #2a7abf;
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid #1468b1;
+        color: #1468b1;
+      }
+
+      .btn-outline:hover {
+        background-color: #1468b1;
+        color: white;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #12274b;
+        color: #d0edfc;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+      }
+
+      footer a {
+        color: #4c97d2;
+        text-decoration: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .project-grid {
+          grid-template-columns: 1fr;
+        }
+        header {
+          flex-direction: column;
+          text-align: center;
+        }
+        nav {
+          margin-top: 1rem;
+        }
+        nav a {
+          margin: 0 0.75rem;
+        }
+        .project-header h1 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">Ing. Sistemas</div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="index.html#habilidades">Habilidades</a>
+        <a href="index.html#proyectos">Proyectos</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="project-header">
+        <h1>Dashboard Financiero</h1>
+        <p>
+          Aplicación web interactiva para visualización de datos financieros en
+          tiempo real
+        </p>
+      </div>
+
+      <!-- Vista previa (imagen representativa) -->
+      <div class="preview">
+        <!-- Aquí puedes colocar una imagen real. Usamos un div de color con texto de ejemplo -->
+        <div class="preview-placeholder">
+          🖼️ Vista previa de la aplicación (captura de pantalla)
+        </div>
+        <!-- Si tuvieras una imagen, sería:
+            <img src="ruta-de-tu-imagen.jpg" alt="Vista previa del Dashboard Financiero">
+            -->
+      </div>
+
+      <!-- Grid principal: descripción + sidebar -->
+      <div class="project-grid">
+        <!-- Columna izquierda: descripción detallada -->
+        <section class="description">
+          <h2>Descripción del proyecto</h2>
+          <p>
+            <strong>Dashboard Financiero</strong> es una aplicación desarrollada
+            en React que permite a usuarios visualizar datos de mercado de
+            valores, criptomonedas y otros activos financieros en tiempo real.
+            La aplicación consume datos de APIs públicas (como Alpha Vantage o
+            CoinGecko) y los presenta mediante gráficos interactivos y tablas
+            dinámicas.
+          </p>
+          <p>
+            El objetivo principal es ofrecer una herramienta intuitiva para
+            inversores y analistas, facilitando el seguimiento de indicadores
+            clave y la toma de decisiones. Se implementó un diseño responsive y
+            se optimizó el rendimiento mediante lazy loading y memorización de
+            componentes.
+          </p>
+
+          <div class="features">
+            <h3>Características principales</h3>
+            <ul>
+              <li>
+                Visualización de gráficos de velas (candlestick) y líneas con
+                Chart.js.
+              </li>
+              <li>
+                Búsqueda y filtrado de activos financieros en tiempo real.
+              </li>
+              <li>Panel de favoritos para seguimiento personalizado.</li>
+              <li>Actualización automática de datos cada 5 segundos.</li>
+              <li>Exportación de datos a CSV y PDF.</li>
+              <li>Modo oscuro / claro.</li>
+            </ul>
+          </div>
+
+          <div class="features" style="margin-top: 2rem">
+            <h3>Logros y aprendizajes</h3>
+            <ul>
+              <li>Integración con múltiples APIs y manejo de autenticación.</li>
+              <li>Optimización de renders con React.memo y useCallback.</li>
+              <li>
+                Implementación de tests unitarios con Jest y React Testing
+                Library.
+              </li>
+              <li>
+                Despliegue continuo en Vercel con integración GitHub Actions.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Columna derecha: tecnologías y enlaces -->
+        <aside class="sidebar">
+          <div class="tech-stack">
+            <h3>Tecnologías utilizadas</h3>
+            <div class="tech-tags">
+              <span>React 18</span>
+              <span>TypeScript</span>
+              <span>Redux Toolkit</span>
+              <span>Chart.js</span>
+              <span>Axios</span>
+              <span>React Router</span>
+              <span>Styled Components</span>
+              <span>Jest</span>
+              <span>Vercel</span>
+            </div>
+          </div>
+
+          <div class="links">
+            <h3>Enlaces</h3>
+            <a href="#" class="btn" target="_blank">🔗 Ver demo en vivo</a>
+            <a href="#" class="btn btn-outline" target="_blank"
+              >💻 Código fuente (GitHub)</a
+            >
+            <a
+              href="index.html"
+              class="btn btn-outline"
+              style="border-color: #4c97d2; color: #4c97d2"
+              >← Volver al portafolio</a
+            >
+          </div>
+
+          <div
+            style="
+              margin-top: 2rem;
+              background: #d0edfc;
+              padding: 1rem;
+              border-radius: 8px;
+            "
+          >
+            <p style="font-weight: bold; color: #12274b">
+              📅 Fecha: Marzo 2025
+            </p>
+            <p style="color: #12274b">
+              👨‍💻 Rol: Desarrollador full-stack (frontend principal)
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Sección adicional: capturas o galería (opcional) -->
+      <section style="margin-top: 3rem">
+        <h2
+          style="
+            color: #12274b;
+            border-bottom: 3px solid #4c97d2;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+          "
+        >
+          Galería de imágenes
+        </h2>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+          "
+        >
+          <div
+            style="
+              background: #2a7abf;
+              height: 150px;
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+            "
+          >
+            Vista 1
+          </div>
+          <div
+            style="
+              background: #4c97d2;
+              height: 150px;
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+            "
+          >
+            Vista 2
+          </div>
+          <div
+            style="
+              background: #1468b1;
+              height: 150px;
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              color: white;
+            "
+          >
+            Vista 3
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Carlos Martínez - Ingeniero de Sistemas</p>
+      <p>
+        <a href="index.html">Volver al portafolio</a> |
+        <a href="contacto.html">Contacto</a>
+      </p>
+    </footer>
+  </body>
+</html>
